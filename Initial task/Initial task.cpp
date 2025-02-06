@@ -140,6 +140,7 @@ int main()
 void displayLeaderboard()
 {
     int rank = 0; // Rank number
+    int totalTeams = leaderboard.size();
 
     HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE); // handles text colour
 
@@ -163,6 +164,9 @@ void displayLeaderboard()
         {
             if (rank < 3) {
                 SetConsoleTextAttribute(hConsole, 10);//changes text colour to green
+            }
+            if (rank > totalTeams - 4) {
+                SetConsoleTextAttribute(hConsole, 4);//changes text colour to red
             }
 
             cout << ++rank << setw(11) << team.teamName << setw(6) << team.points << setw(15) << team.matchPlayed << setw(12) << team.wins << setw(9) << team.loses << setw(7) << team.goalsFor << setw(6) << team.goalsAgainst << setw(6) << team.goalsDifference << RESET <<  endl;
@@ -396,4 +400,4 @@ void lastFive()
 //including different years
 //last 5 matches
 //highlight top 3 teams - DONE
-//highlight bottom 3 teams
+//highlight bottom 3 teams - DONE
