@@ -79,7 +79,7 @@ int main()
         {
             displayLeaderboard(); // runs the displayLeaderboard method when the user inputs 1 into the choice variable
             break;
-            
+
         };
         case 2:
         {
@@ -140,6 +140,7 @@ int main()
 void displayLeaderboard()
 {
     int rank = 0; // Rank number
+    int totalTeams = leaderboard.size();
 
     HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE); // handles text colour
 
@@ -154,7 +155,7 @@ void displayLeaderboard()
     {
         system("cls");
         SetConsoleTextAttribute(hConsole, 14);//changes text colour to yellow
-        cout <<"\nRank " << "  Name  " << "  Points  " << "  Matches Played  " << "  Wins  " << "  Loses  " << "  GF  " << "  GA  " << "  GD  " << "  Last 5  \n";
+        cout << "\nRank " << "  Name  " << "  Points  " << "  Matches Played  " << "  Wins  " << "  Loses  " << "  GF  " << "  GA  " << "  GD  " << "  Last 5  \n";
 
 
 
@@ -164,8 +165,11 @@ void displayLeaderboard()
             if (rank < 3) {
                 SetConsoleTextAttribute(hConsole, 10);//changes text colour to green
             }
+            if (rank > totalTeams - 4) {
+                SetConsoleTextAttribute(hConsole, 4);//changes text colour to red
+            }
 
-            cout << ++rank << setw(11) << team.teamName << setw(6) << team.points << setw(15) << team.matchPlayed << setw(12) << team.wins << setw(9) << team.loses << setw(7) << team.goalsFor << setw(6) << team.goalsAgainst << setw(6) << team.goalsDifference << RESET <<  endl;
+            cout << ++rank << setw(11) << team.teamName << setw(6) << team.points << setw(15) << team.matchPlayed << setw(12) << team.wins << setw(9) << team.loses << setw(7) << team.goalsFor << setw(6) << team.goalsAgainst << setw(6) << team.goalsDifference << RESET << endl;
         }
     };
 }
@@ -200,7 +204,7 @@ void removeTeam()
         system("cls");
         return;
     }
-    
+
     // Iterates through the leaderboard vector and continues until the iterator is not equal to leaderboard.end() 
     for (auto rTeam = leaderboard.begin(); rTeam != leaderboard.end();)
     {
@@ -213,10 +217,10 @@ void removeTeam()
             ++rTeam; // Only increment if no deletion occurred   
         }
     }
-        cout << team.teamName << " has been removed!";
-        Sleep(1500);
-        system("cls");
-        displayLeaderboard();
+    cout << team.teamName << " has been removed!";
+    Sleep(1500);
+    system("cls");
+    displayLeaderboard();
     // This means it goes thorugh all elements in the vector then checks the user input and if it matches with the iterated values it will erase it from the vector
 };
 
@@ -386,7 +390,7 @@ void sortLeaderboard()
 }
 
 
-void lastFive() 
+void lastFive()
 {
 
 }
@@ -396,4 +400,4 @@ void lastFive()
 //including different years
 //last 5 matches
 //highlight top 3 teams - DONE
-//highlight bottom 3 teams
+//highlight bottom 3 teams - DONE
