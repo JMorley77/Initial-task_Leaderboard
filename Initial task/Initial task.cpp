@@ -1,13 +1,4 @@
-#include<iostream>
-#include<string>
-#include<algorithm>
-#include<vector>
-#include<cstdlib>
-#include<math.h>
-#include <iomanip>
-#include<windows.h>
-#include<limits> 
-
+#include "Header.h"
 
 #define RESET "\033[0m"
 
@@ -17,7 +8,6 @@ using namespace std;
 
 class Teams {
 public:
-
     string teamName;
     int matchPlayed;
     int wins;
@@ -26,10 +16,10 @@ public:
     int goalsAgainst;
     int goalsDifference;
     int points;
-
 };
 
 string leaderboardName;
+
 vector<Teams>leaderboard;
 
 Teams team;// variable given to the teams class is called team so that i can reference this class in my code
@@ -128,13 +118,16 @@ int main()
             goalsAgainst();
             goalDifference();
             lastFive();
+            displayLeaderboard();
             break;
         };
         case 5:
         {
             sortLeaderboard();
-            system("cls");
             cout << "The leaderboard has been updated!\n";
+            Sleep(1000);
+            system("cls");
+            displayLeaderboard();
             break;
         }
         case 6:
@@ -382,8 +375,8 @@ void sortLeaderboard()
 {
     string sorting;
 
-    cout << "What data set would you like to sort the leaderboard in? (Points,wins,loses,goal difference...): ";
-    getline(cin, sorting);
+    cout << "What data set would you like to sort the leaderboard in? (Points,wins,loses,goal difference): ";
+    cin >> sorting;
 
 
 
@@ -413,6 +406,7 @@ void sortLeaderboard()
 
 void lastFive()
 {
+    
 
 }
 
