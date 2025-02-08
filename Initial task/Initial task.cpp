@@ -6,6 +6,8 @@
 #include<math.h>
 #include <iomanip>
 #include<windows.h>
+#include<limits> 
+
 
 #define RESET "\033[0m"
 
@@ -69,9 +71,17 @@ int main()
         cin >> choice; // takes the input and stores it in the choice variable
 
 
-        // clears input buffer
-        cin.clear();
-        cin.ignore();
+        // clears input buffer and handles incorrect input if entered a string
+        if (cin.fail()) {
+            cin.clear();
+            cin.ignore(10000, '\n');
+            cout << "\nInvalid choice try again\n";
+            Sleep(1200);
+            system("cls");
+            continue;
+        }
+        
+
         // switch and case statements used when there is a choice in my case for the leaderboard menu
         switch (choice) // takes the value of the choice variable
         {
@@ -126,9 +136,11 @@ int main()
         }
 
 
-        default:
+        default: //handles incorrect input if entered a number
         {
-            cout << "\nInvalid choice try again\n";
+            cout << "\nInvalid choice try again\n"; 
+            Sleep(1200);
+            system("cls");
 
         }
         }
