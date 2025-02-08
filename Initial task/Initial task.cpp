@@ -40,9 +40,6 @@ void lastFive();
 
 int main()
 {
-
-
-    // integer variable called choice
     int choice;
 
     cout << "Enter a name for your leaderbord: ";
@@ -106,6 +103,8 @@ int main()
             if (leaderboard.empty())
             {
                 cout << "Try adding a team or entering a correct name\n";
+                Sleep(1200);
+                system("cls");
                 break;
             };
 
@@ -247,14 +246,20 @@ void addPoints()
     cout << "How many points did this team earn: ";
     cin >> team.points;
 
+    bool teamFound = false;
+
     for (auto& addPoints : leaderboard)
     {
         if (addPoints.teamName == team.teamName) {
             addPoints.points += team.points;
+            teamFound = true;
             return;
         }
     };
-    cout << "No team was found\n";
+    if (!teamFound) 
+    {
+        cout << "No team was found\n";
+    }
 };
 
 
@@ -266,14 +271,20 @@ void matchesPlayed()
     cout << "How many matches did this team play: ";
     cin >> team.matchPlayed;
 
+    bool teamFound = false;
+
     for (auto& addMatches : leaderboard)
     {
         if (addMatches.teamName == team.teamName) {
             addMatches.matchPlayed += team.matchPlayed;
+            teamFound = true;
             return;
         }
     };
-    cout << "No team was found\n";
+    if (!teamFound)
+    {
+        cout << "No team was found\n";
+    }
 };
 
 
@@ -285,14 +296,20 @@ void wins()
     cout << "How many times did this team win: ";
     cin >> team.wins;
 
+    bool teamFound = false;
+
     for (auto& wins : leaderboard)
     {
         if (wins.teamName == team.teamName) {
             wins.wins += team.wins;
+            teamFound = true;
             return;
         }
     };
-    cout << "No team was found\n";
+    if (!teamFound)
+    {
+        cout << "No team was found\n";
+    }
 };
 
 
@@ -304,14 +321,20 @@ void loses()
     cout << "How many times did this team lose: ";
     cin >> team.loses;
 
+    bool teamFound = false;
+
     for (auto& lose : leaderboard)
     {
         if (lose.teamName == team.teamName) {
             lose.loses += team.loses;
+            teamFound = true;
             return;
         }
     };
-    cout << "No team was found\n";
+    if (!teamFound)
+    {
+        cout << "No team was found\n";
+    }
 };
 
 
@@ -323,14 +346,20 @@ void goalsFor()
     cout << "How many times did this team score: ";
     cin >> team.goalsFor;
 
+    bool teamFound = false;
+
     for (auto& goalfor : leaderboard)
     {
         if (goalfor.teamName == team.teamName) {
             goalfor.goalsFor += team.goalsFor;
+            teamFound = true;
             return;
         }
     };
-    cout << "No team was found\n";
+    if (!teamFound)
+    {
+        cout << "No team was found\n";
+    }
 };
 
 
@@ -342,14 +371,20 @@ void goalsAgainst()
     cout << "How many times did this team concede: ";
     cin >> team.goalsAgainst;
 
+    bool teamFound = false;
+
     for (auto& goalAgainst : leaderboard)
     {
         if (goalAgainst.teamName == team.teamName) {
             goalAgainst.goalsAgainst += team.goalsAgainst;
+            teamFound = true;
             return;
         }
     };
-    cout << "No team was found\n";
+    if (!teamFound)
+    {
+        cout << "No team was found\n";
+    }
 };
 
 
