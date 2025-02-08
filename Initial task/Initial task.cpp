@@ -95,9 +95,9 @@ int main()
         {
             cout << "Select a team to update the results for: ";
             cin >> team.teamName;
-            if (leaderboard.empty() || team.teamName != team.teamName)
+            if (leaderboard.empty())
             {
-                cout << "Please add a team first\n";
+                cout << "Try adding a team or entering a correct name\n";
                 break;
             };
 
