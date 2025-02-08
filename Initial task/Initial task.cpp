@@ -26,9 +26,10 @@ public:
     int goalsAgainst;
     int goalsDifference;
     int points;
+
 };
 
-
+string leaderboardName;
 vector<Teams>leaderboard;
 
 Teams team;// variable given to the teams class is called team so that i can reference this class in my code
@@ -54,11 +55,16 @@ int main()
     // integer variable called choice
     int choice;
 
-    // this do loop will run while the answer doesnt equal 5.
+    cout << "Enter a name for your leaderbord: ";
+    cin >> leaderboardName;
+    cout << "Good choice!";
+    Sleep(1000);
+    system("cls");
+
+
+    // this do loop will run while the answer doesnt equal 6.
     do
     {
-        //system("Color A");//green
-        //system("Color 4");//red
         // displays the leaderboard menu
         cout << "\n===== Leaderboard Menu =====\n";
         cout << "1. Display Leaderboard\n";
@@ -93,7 +99,9 @@ int main()
         };
         case 2:
         {
+            
             addTeam();
+            displayLeaderboard();
             break;
         };
         case 3:
@@ -158,7 +166,7 @@ void displayLeaderboard()
 
     if (leaderboard.empty())
     {
-        cout << "\nTry adding some data first!\n";
+        cout << "\nTry adding some data\n";
         Sleep(1500);
         system("cls");
     }
@@ -167,6 +175,7 @@ void displayLeaderboard()
     {
         system("cls");
         SetConsoleTextAttribute(hConsole, 14);//changes text colour to yellow
+        cout << leaderboardName; // prints leaderboard name
         cout << "\nRank " << "  Name  " << "  Points  " << "  Matches Played  " << "  Wins  " << "  Loses  " << "  GF  " << "  GA  " << "  GD  " << "  Last 5  \n";
 
 
