@@ -457,7 +457,7 @@ void lastFive()
     {
         if (fiveResults.teamName == team.teamName)
         {
-            fiveResults.lastFive += team.lastFive;
+            fiveResults.lastFive = team.lastFive;
             teamFound = true;
             return;
         }
@@ -470,7 +470,6 @@ void lastFive()
 
 
 //extended functionality could be 
-//including different years
 //last 5 matches
 //highlight top 3 teams - DONE
 //highlight bottom 3 teams - DONE
