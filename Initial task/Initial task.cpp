@@ -9,6 +9,7 @@ using namespace std;
 class Teams {
 public:
     string teamName;
+    string lastFive;
     int matchPlayed;
     int wins;
     int loses;
@@ -182,7 +183,7 @@ void displayLeaderboard()
                 SetConsoleTextAttribute(hConsole, 4);//changes text colour to red
             }
 
-            cout << ++rank << setw(11) << team.teamName << setw(6) << team.points << setw(15) << team.matchPlayed << setw(12) << team.wins << setw(9) << team.loses << setw(7) << team.goalsFor << setw(6) << team.goalsAgainst << setw(6) << team.goalsDifference << RESET << endl;
+            cout << ++rank << setw(11) << team.teamName << setw(6) << team.points << setw(15) << team.matchPlayed << setw(12) << team.wins << setw(9) << team.loses << setw(7) << team.goalsFor << setw(6) << team.goalsAgainst << setw(6) << team.goalsDifference << setw(10) << team.lastFive << RESET << endl;
         }
     };
 }
@@ -250,7 +251,8 @@ void addPoints()
 
     for (auto& addPoints : leaderboard)
     {
-        if (addPoints.teamName == team.teamName) {
+        if (addPoints.teamName == team.teamName) 
+        {
             addPoints.points += team.points;
             teamFound = true;
             return;
@@ -275,7 +277,8 @@ void matchesPlayed()
 
     for (auto& addMatches : leaderboard)
     {
-        if (addMatches.teamName == team.teamName) {
+        if (addMatches.teamName == team.teamName) 
+        {
             addMatches.matchPlayed += team.matchPlayed;
             teamFound = true;
             return;
@@ -300,7 +303,8 @@ void wins()
 
     for (auto& wins : leaderboard)
     {
-        if (wins.teamName == team.teamName) {
+        if (wins.teamName == team.teamName) 
+        {
             wins.wins += team.wins;
             teamFound = true;
             return;
@@ -325,7 +329,8 @@ void loses()
 
     for (auto& lose : leaderboard)
     {
-        if (lose.teamName == team.teamName) {
+        if (lose.teamName == team.teamName) 
+        {
             lose.loses += team.loses;
             teamFound = true;
             return;
@@ -350,7 +355,8 @@ void goalsFor()
 
     for (auto& goalfor : leaderboard)
     {
-        if (goalfor.teamName == team.teamName) {
+        if (goalfor.teamName == team.teamName) 
+        {
             goalfor.goalsFor += team.goalsFor;
             teamFound = true;
             return;
@@ -375,7 +381,8 @@ void goalsAgainst()
 
     for (auto& goalAgainst : leaderboard)
     {
-        if (goalAgainst.teamName == team.teamName) {
+        if (goalAgainst.teamName == team.teamName) 
+        {
             goalAgainst.goalsAgainst += team.goalsAgainst;
             teamFound = true;
             return;
@@ -441,9 +448,25 @@ void sortLeaderboard()
 
 void lastFive()
 {
-    
+    cout << "Enter the last five results: ";
+    cin >> team.lastFive;
 
-}
+    bool teamFound = false;
+
+    for (auto& fiveResults : leaderboard)
+    {
+        if (fiveResults.teamName == team.teamName)
+        {
+            fiveResults.lastFive += team.lastFive;
+            teamFound = true;
+            return;
+        }
+    };
+    if (!teamFound)
+    {
+        cout << "No team was found\n";
+    }
+};
 
 
 //extended functionality could be 
