@@ -150,6 +150,10 @@ int main()
 
 }
 
+
+/// <summary>
+/// displays the leaderboard
+/// </summary>
 void displayLeaderboard()
 {
     int rank = 0; // Rank number
@@ -446,6 +450,9 @@ void sortLeaderboard()
 }
 
 
+/// <summary>
+/// Will display the last 5 results that the user enters
+/// </summary>
 void lastFive()
 {
     cout << "Enter the last five results: ";
@@ -469,7 +476,7 @@ void lastFive()
 };
 
 
-//extended functionality could be 
-//last 5 matches
+//extended functionality could be:
+//last 5 matches - Done
 //highlight top 3 teams - DONE
 //highlight bottom 3 teams - DONE
