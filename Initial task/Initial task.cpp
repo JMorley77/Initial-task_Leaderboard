@@ -124,7 +124,6 @@ int main()
         case 5:
         {
             sortLeaderboard();
-            cout << "The leaderboard has been updated!\n";
             Sleep(1000);
             system("cls");
             displayLeaderboard();
@@ -421,7 +420,7 @@ void sortLeaderboard()
 {
     string sorting;
 
-    cout << "What data set would you like to sort the leaderboard in? (Points,wins,loses,goal difference): ";
+    cout << "What data set would you like to sort the leaderboard in? (points,wins,loses,goal difference): ";
     cin >> sorting;
 
 
@@ -447,6 +446,11 @@ void sortLeaderboard()
             {
                 return a.goalsDifference > b.goalsDifference;
             });
+    else 
+    {
+        cout << "Incorrect data entered try again";
+        return;
+    }
 }
 
 
