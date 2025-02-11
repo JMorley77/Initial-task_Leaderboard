@@ -39,6 +39,7 @@ void goalDifference();
 void sortLeaderboard();
 void lastFive();
 void updateStats();
+void simulateMatch();
 
 int main()
 {
@@ -60,8 +61,9 @@ int main()
         cout << "2. Add Team\n";
         cout << "3. Delete Team\n";
         cout << "4. Update Team results\n";
-        cout << "5. Sort Leaderboard\n";
-        cout << "6. Exit\n";
+		cout << "5. Simulate Match\n"; 
+        cout << "6. Sort Leaderboard\n";
+        cout << "7. Exit\n";
         cout << "Enter your choice: ";
         cin >> choice; // takes the input and stores it in the choice variable
 
@@ -105,13 +107,18 @@ int main()
         }
         case 5:
         {
+			simulateMatch();
+            break;
+        }
+        case 6:
+        {
             sortLeaderboard();
             Sleep(1000);
             system("cls");
             displayLeaderboard();
             break;
         }
-        case 6:
+        case 7:
         {
             cout << "\nExiting Program...\n";
             break;
@@ -126,7 +133,7 @@ int main()
 
         }
         }
-    } while (choice != 6);
+    } while (choice != 7);
     return 0;
 
 }
@@ -510,6 +517,49 @@ void updateStats()
 
 }
 
+int randomScore()
+{
+    return rand() % 5;
+} 
+void simulateMatch()
+{
+    string team1, team2;
+    bool foundTeam1 = false, foundTeam2 = false;
+	int firstHalfTimeScore1 = randomScore(), firstHalfTimeScore2 = randomScore();
+	int secondHalfTimeScore1 = randomScore(), secondHalfTimeScore2 = randomScore();
+	int team1Score, team2Score;
+	team1Score = firstHalfTimeScore1 + secondHalfTimeScore1;
+	team2Score = firstHalfTimeScore2 + secondHalfTimeScore2;
+
+
+    cout << "Enter the first team: ";
+    cin >> team1;
+    cout << "Enter the second team: "; 
+    cin >> team2;
+
+
+    for (auto& teams : leaderboard) {
+        if (teams.teamName == team1) {
+            foundTeam1 = true;
+        }
+        if (teams.teamName == team2) {
+            foundTeam2 = true;
+        }
+    }
+
+    if (foundTeam1 && foundTeam2) {
+        cout << "Simulating "<< team1<< " vs " << team2;
+    }
+    else {
+        cout << "One or both teams not found!";
+    }
+
+
+	cout << "\nFirst half time score: " << team1 << " " << firstHalfTimeScore1 << " - " << firstHalfTimeScore2 << " " << team2;
+	cout << "\nFulltime score: " << team1 << " " << team1Score << " - " << team2Score << " " << team2;
+
+
+}
 //extended functionality could be:
 //last 5 matches - Done
 //highlight top 3 teams - DONE
