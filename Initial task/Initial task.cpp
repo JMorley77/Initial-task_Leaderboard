@@ -38,6 +38,7 @@ void goalsAgainst();
 void goalDifference();
 void sortLeaderboard();
 void lastFive();
+void updateStats();
 
 int main()
 {
@@ -58,7 +59,7 @@ int main()
         cout << "1. Display Leaderboard\n";
         cout << "2. Add Team\n";
         cout << "3. Delete Team\n";
-        cout << "4. Update Match Result\n";
+        cout << "4. Update Team results\n";
         cout << "5. Sort Leaderboard\n";
         cout << "6. Exit\n";
         cout << "Enter your choice: ";
@@ -74,7 +75,7 @@ int main()
             system("cls");
             continue;
         }
-        
+
 
         // switch and case statements used when there is a choice in my case for the leaderboard menu
         switch (choice) // takes the value of the choice variable
@@ -87,7 +88,6 @@ int main()
         };
         case 2:
         {
-            
             addTeam();
             displayLeaderboard();
             break;
@@ -99,28 +99,10 @@ int main()
         };
         case 4:
         {
-            cout << "Select a team to update the results for: ";
-            cin >> team.teamName;
-            if (leaderboard.empty())
-            {
-                cout << "Try adding a team or entering a correct name\n";
-                Sleep(1200);
-                system("cls");
-                break;
-            };
-
-
-            addPoints();
-            matchesPlayed();
-            wins();
-            loses();
-            goalsFor();
-            goalsAgainst();
-            goalDifference();
-            lastFive();
+            updateStats();
             displayLeaderboard();
             break;
-        };
+        }
         case 5:
         {
             sortLeaderboard();
@@ -138,7 +120,7 @@ int main()
 
         default: //handles incorrect input if entered a number
         {
-            cout << "\nInvalid choice try again\n"; 
+            cout << "\nInvalid choice try again\n";
             Sleep(1200);
             system("cls");
 
@@ -254,14 +236,14 @@ void addPoints()
 
     for (auto& addPoints : leaderboard)
     {
-        if (addPoints.teamName == team.teamName) 
+        if (addPoints.teamName == team.teamName)
         {
             addPoints.points += team.points;
             teamFound = true;
             return;
         }
     };
-    if (!teamFound) 
+    if (!teamFound)
     {
         cout << "No team was found\n";
     }
@@ -280,7 +262,7 @@ void matchesPlayed()
 
     for (auto& addMatches : leaderboard)
     {
-        if (addMatches.teamName == team.teamName) 
+        if (addMatches.teamName == team.teamName)
         {
             addMatches.matchPlayed += team.matchPlayed;
             teamFound = true;
@@ -306,7 +288,7 @@ void wins()
 
     for (auto& wins : leaderboard)
     {
-        if (wins.teamName == team.teamName) 
+        if (wins.teamName == team.teamName)
         {
             wins.wins += team.wins;
             teamFound = true;
@@ -332,7 +314,7 @@ void loses()
 
     for (auto& lose : leaderboard)
     {
-        if (lose.teamName == team.teamName) 
+        if (lose.teamName == team.teamName)
         {
             lose.loses += team.loses;
             teamFound = true;
@@ -358,7 +340,7 @@ void goalsFor()
 
     for (auto& goalfor : leaderboard)
     {
-        if (goalfor.teamName == team.teamName) 
+        if (goalfor.teamName == team.teamName)
         {
             goalfor.goalsFor += team.goalsFor;
             teamFound = true;
@@ -384,7 +366,7 @@ void goalsAgainst()
 
     for (auto& goalAgainst : leaderboard)
     {
-        if (goalAgainst.teamName == team.teamName) 
+        if (goalAgainst.teamName == team.teamName)
         {
             goalAgainst.goalsAgainst += team.goalsAgainst;
             teamFound = true;
@@ -446,11 +428,11 @@ void sortLeaderboard()
             {
                 return a.goalsDifference > b.goalsDifference;
             });
-    else 
-    {
-        cout << "Incorrect data entered try again";
-        return;
-    }
+    //else 
+    //{
+     //   cout << "Incorrect data entered try again";
+      //  return;
+    //}
 }
 
 
@@ -459,7 +441,7 @@ void sortLeaderboard()
 /// </summary>
 void lastFive()
 {
-    cout << "Enter the last five results: ";
+    cout << "Enter the last results(W/L): ";
     cin >> team.lastFive;
 
     bool teamFound = false;
@@ -479,6 +461,54 @@ void lastFive()
     }
 };
 
+/// <summary>
+/// automaticly updates results based on the football points system
+/// </summary>
+void updateStats()
+{
+    cout << "Enter the team name you would like to update: ";
+    cin >> team.teamName;
+    string win;
+
+    bool teamFound = false;
+
+    for (auto& update : leaderboard)
+    {
+        if (update.teamName == team.teamName)
+        {
+            cout << "Did the team win or lose? (win/lose): ";
+            cin >> win;
+
+            if (win == "win")
+            {
+                update.wins++;
+                update.points += 3;
+                update.matchPlayed++;
+                goalsFor();
+				goalsAgainst();
+                goalDifference();
+            }
+            else
+            {
+                update.loses++;
+                update.matchPlayed++;
+				goalsFor();
+				goalsAgainst();
+                goalDifference();
+            }
+
+            teamFound = true;
+            return;
+        }
+    };
+
+    if (!teamFound)
+    {
+        cout << "No team was found\n";
+        Sleep(1000);
+    }
+
+}
 
 //extended functionality could be:
 //last 5 matches - Done
