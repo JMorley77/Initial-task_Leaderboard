@@ -2,7 +2,7 @@
 
 #define RESET "\033[0m"
 
-// main build
+// main build before lee's changes
 using namespace std;
 
 
