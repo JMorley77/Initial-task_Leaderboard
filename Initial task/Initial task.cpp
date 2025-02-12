@@ -108,6 +108,8 @@ int main()
         case 5:
         {
 			simulateMatch();
+            Sleep(2500);
+			displayLeaderboard();
             break;
         }
         case 6:
@@ -521,6 +523,9 @@ int randomScore()
 {
     return rand() % 5;
 } 
+/// <summary>
+/// simulates a match between two teams and adds result to the leaderboard
+/// </summary>
 void simulateMatch()
 {
     string team1, team2;
@@ -541,6 +546,7 @@ void simulateMatch()
     for (auto& teams : leaderboard) {
         if (teams.teamName == team1) {
             foundTeam1 = true;
+
         }
         if (teams.teamName == team2) {
             foundTeam2 = true;
@@ -548,15 +554,56 @@ void simulateMatch()
     }
 
     if (foundTeam1 && foundTeam2) {
-        cout << "Simulating "<< team1<< " vs " << team2;
+        cout << "Simulating "<< team1<< " vs " << team2;	
+        
+        cout << "\nFirst half time score: " << team1 << " " << firstHalfTimeScore1 << " - " << firstHalfTimeScore2 << " " << team2;
+        Sleep(2000);
+	    cout << "\nFulltime score: " << team1 << " " << team1Score << " - " << team2Score << " " << team2;
+    
+        for (auto& teams : leaderboard) 
+        {
+            if (teams.teamName == team1) 
+            {
+                teams.matchPlayed++;
+                teams.goalsFor += team1Score;
+                teams.goalsAgainst += team2Score;
+				teams.goalsDifference = teams.goalsFor - teams.goalsAgainst;
+                if (team1Score > team2Score) 
+                {
+                    teams.wins++;
+                    teams.points += 3;
+                }
+                else if (team1Score < team2Score) 
+                {
+                    teams.loses++;
+                }
+            }
+            if (teams.teamName == team2) 
+            {
+                teams.matchPlayed++;
+                teams.goalsFor += team2Score;
+                teams.goalsAgainst += team1Score;
+				teams.goalsDifference = teams.goalsFor - teams.goalsAgainst;
+                if (team1Score < team2Score) 
+                {
+                    teams.wins++;
+                    teams.points += 3;
+                }
+                else if (team1Score > team2Score) 
+                {
+                    teams.loses++;
+                }
+            }
+            if (team1Score == team2Score) 
+            {
+                teams.points++;
+            }
+        }
     }
+
     else {
         cout << "One or both teams not found!";
     }
-
-
-	cout << "\nFirst half time score: " << team1 << " " << firstHalfTimeScore1 << " - " << firstHalfTimeScore2 << " " << team2;
-	cout << "\nFulltime score: " << team1 << " " << team1Score << " - " << team2Score << " " << team2;
 
 
 }
