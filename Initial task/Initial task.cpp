@@ -56,7 +56,7 @@ int main()
         cout << "1. Display Leaderboard\n";
         cout << "2. Add Team\n";
         cout << "3. Delete Team\n";
-        cout << "4. Update Team results\n";
+        cout << "4. Update Team Results\n";
         cout << "5. Simulate Match\n";
         cout << "6. Sort Leaderboard\n";
         cout << "7. Exit\n";
@@ -368,37 +368,36 @@ void updateStats()
     {
         if (update.teamName == team.teamName)
         {
+            teamFound = true; 
+
             cout << "Did the team win or lose? (win/lose): ";
             cin >> win;
-        }
 
-        if (win == "win")
-        {
-            update.wins++;
-            update.points += 3;
-            update.matchPlayed++;
-            goalsFor();
-            goalsAgainst();
-            goalDifference();
-        }
-        else if (win == "lose")
-        {
-            update.losses++;
-            update.matchPlayed++;
-            goalsFor();
-            goalsAgainst();
-            goalDifference();
-        }
-        else
-        {
-            cout << "Incorrect data entered try again";
-            Sleep(2000);
-            return;
-        }
-        if (teamFound = true)
-        {
-            return;
-
+            if (win == "win")
+            {
+                update.wins++;
+                update.points += 3;
+                update.matchPlayed++;
+                update.lastFive += "W";
+                goalsFor();
+                goalsAgainst();
+                goalDifference();
+            }
+            else if (win == "lose")
+            {
+                update.losses++;
+                update.matchPlayed++;
+                update.lastFive += "L";
+                goalsFor();
+                goalsAgainst();
+                goalDifference();
+            }
+            else
+            {
+                cout << "Incorrect data entered, try again.\n";
+                Sleep(2000);
+                return;
+            }
         }
     }
 
