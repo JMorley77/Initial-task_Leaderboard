@@ -2,30 +2,33 @@
 
 #define RESET "\033[0m"
 
-// main build
 using namespace std;
 
-
-class Teams {
+// Definition of a Teams class to represent each team's data
+class Teams 
+{
 public:
-    string teamName;
-    string lastFive;
-    int matchPlayed;
-    int wins;
-    int losses;
-    int goalsFor;
-    int goalsAgainst;
-    int goalsDifference;
-    int points;
+    string teamName; // Team's name
+    string lastFive; // Last 5 results (W/L/D)
+    int matchPlayed; // Total matches played by the team
+    int wins; // Number of wins
+    int losses; // Number of losses
+    int goalsFor; // Number of goals scored by the team
+    int goalsAgainst; // Number of goals conceded
+    int goalsDifference; // Goal difference (GF - GA)
+    int points; // Points 
 };
 
+// Global variable to store the leaderboard name
 string leaderboardName;
 
-vector<Teams>leaderboard;
+// Vector to store the list of teams and their data
+vector<Teams> leaderboard;
 
-Teams team;// variable given to the teams class is called team so that i can reference this class in my code
+// A temporary variable to hold the team data for manipulation
+Teams team;
 
-
+// Function declarations
 void displayLeaderboard();
 void addTeam();
 void removeTeam();
@@ -38,34 +41,42 @@ void simulateMatch();
 
 int main()
 {
-    srand(time(NULL)); // seeds the random number generator
+    srand(time(NULL)); // Seeds the random number generator for generating random match results
     int choice;
 
+    // Get the leaderboard name from user input
+    cout << "Welcome to the Leaderboard Program!\n";
+    cout << "Rules: \n";
+    cout << "1. Teams earn 3 points for a win, 1 point for a draw, and 0 points for a loss.\n";
+    cout << "2. The leaderboard is sorted based on points, wins, losses, and goal difference.\n";
+    cout << "3. The last 5 results are displayed as W (win), L (loss), and D (draw).\n";
+    cout << "4. The leaderboard displays the top 3 teams in green and the bottom 3 teams in red.\n";
+    cout << "5. No spaces between names.\n";
+    cout << "6. Teams are case sensitive.\n\n";
     cout << "Enter a name for your leaderboard: ";
-    cin >> leaderboardName;
+    getline(cin ,leaderboardName);
     cout << "Good choice!";
-    Sleep(1000);
-    system("cls");
+    Sleep(1000); // Pauses the program for 1 second
+    system("cls"); // Clears the console screen
 
-
-    // this do loop will run while the answer doesnt equal 6.
+    // Loop displaying menu options until the user chooses to exit
     do
     {
-        // displays the leaderboard menu
+        // Display the leaderboard menu
         cout << "\n===== Leaderboard Menu =====\n";
         cout << "1. Display Leaderboard\n";
         cout << "2. Add Team\n";
         cout << "3. Delete Team\n";
-        cout << "4. Update Team Results\n";
+        cout << "4. Update Team results\n";
         cout << "5. Simulate Match\n";
         cout << "6. Sort Leaderboard\n";
         cout << "7. Exit\n";
         cout << "Enter your choice: ";
-        cin >> choice; // takes the input and stores it in the choice variable
+        cin >> choice; // Store user's input into the choice variable
 
-
-        // clears input buffer and handles incorrect input if entered a string
-        if (cin.fail()) {
+        // Input validation: If the user enters something other than an integer. Clears and ignore the input
+        if (cin.fail()) 
+        {
             cin.clear();
             cin.ignore(10000, '\n');
             cout << "\nInvalid choice try again\n";
@@ -74,306 +85,335 @@ int main()
             continue;
         }
 
-
-        // switch and case statements used when there is a choice in my case for the leaderboard menu
-        switch (choice) // takes the value of the choice variable
+        // Using a switch and case to handle user menu selection
+        switch (choice) 
         {
         case 1:
-        {
-            displayLeaderboard(); // runs the displayLeaderboard method when the user inputs 1 into the choice variable
+            displayLeaderboard(); // Call function to display leaderboard
             break;
-
-        };
         case 2:
-        {
-            addTeam();
-            displayLeaderboard();
+            addTeam(); // Add a new team to the leaderboard
+            displayLeaderboard(); // Show updated leaderboard
             break;
-        };
         case 3:
-        {
-            removeTeam();
+            removeTeam(); // Remove a team from the leaderboard
             break;
-        };
         case 4:
-        {
-            updateStats();
-            displayLeaderboard();
+            updateStats(); // Update team results (win or loss)
+            displayLeaderboard(); // Show updated leaderboard
             break;
-        }
         case 5:
-        {
-            simulateMatch();
-            Sleep(2500);
-            displayLeaderboard();
+            simulateMatch(); // Simulate a match between two teams
+            Sleep(2500); // Wait 2.5 seconds before showing updated leaderboard
+            displayLeaderboard(); // Show updated leaderboard
             break;
-        }
         case 6:
-        {
-            sortLeaderboard();
+            sortLeaderboard(); // Sort the leaderboard based on different criteria (points, wins, etc.)
             Sleep(1000);
             system("cls");
-            displayLeaderboard();
+            displayLeaderboard(); // Show sorted leaderboard
             break;
-        }
         case 7:
-        {
-            cout << "\nExiting Program...\n";
+            cout << "\nExiting Program...\n"; // Exit message
             break;
-        }
-
-
-        default: //handles incorrect input if entered a number
-        {
-            cout << "\nInvalid choice try again\n";
+        default:
+            cout << "\nInvalid choice, try again\n"; // Handle invalid input
             Sleep(1200);
             system("cls");
-
         }
-        }
-    } while (choice != 7);
-    return 0;
-
+    } while (choice != 7); // Continue until user selects option 7 to exit
+    return 0; // Exit the program
 }
 
 
 /// <summary>
-/// displays the leaderboard
+/// Function to display the leaderboard
 /// </summary>
 void displayLeaderboard()
 {
-    int rank = 0; // Rank number
-    int totalTeams = leaderboard.size();
+    int rank = 0; // Variable to keep track of ranking
+    int totalTeams = leaderboard.size(); // Get the total number of teams in the leaderboard
 
-    HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE); // handles text colour
+    HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE); // Handle for text color customization. Reference - https://stackoverflow.com/questions/4053837/colorizing-text-in-the-console-with-c
 
-    if (leaderboard.empty())
+    // If the leaderboard is empty, show a message prompting the user to add teams
+    if (leaderboard.empty()) 
     {
         cout << "\nTry adding some data\n";
         Sleep(1500);
         system("cls");
     }
-
-    else
+    else 
     {
-        system("cls");
-        SetConsoleTextAttribute(hConsole, 14);//changes text colour to yellow
-        cout << leaderboardName; // prints leaderboard name
+        system("cls"); // Clear the screen before displaying leaderboard
+        SetConsoleTextAttribute(hConsole, 14); // Set text color to yellow for the leaderboard header
+        cout << leaderboardName; // Display the leaderboard's name
         cout << "\nRank " << "  Name  " << "  Points  " << "  Matches Played  " << "  Wins  " << "  Losses  " << "  GF  " << "  GA  " << "  GD  " << "  Last 5  \n";
 
-
-
-        // Displays all the variables in the leaderboard
-        for (const auto& team : leaderboard)
+        // Loop through each team in the leaderboard and display their stats
+        for (const auto& team : leaderboard) 
         {
-            if (rank < 3) {
-                SetConsoleTextAttribute(hConsole, 10);//changes text colour to green
+            if (rank < 3) 
+            {
+                SetConsoleTextAttribute(hConsole, 10); // Set text color to green for top 3 teams
             }
-            if (rank > totalTeams - 4) {
-                SetConsoleTextAttribute(hConsole, 4);//changes text colour to red
+            if (rank > totalTeams - 4) 
+            {
+                SetConsoleTextAttribute(hConsole, 4); // Set text color to red for bottom 3 teams
             }
 
+            // Display team statistics with proper formatting
             cout << ++rank << setw(11) << team.teamName << setw(6) << team.points << setw(15) << team.matchPlayed << setw(12) << team.wins << setw(10) << team.losses << setw(7) << team.goalsFor << setw(6) << team.goalsAgainst << setw(6) << team.goalsDifference << setw(10) << team.lastFive << RESET << endl;
         }
-    };
+    }
 }
 
 
 /// <summary>
-/// Adds a team to the leaderboard vector.
+/// Function to add a team to the leaderboard
 /// </summary>
 void addTeam()
 {
+    bool teamExists = false;
     cout << "\nAdd a team name: ";
-    cin >> team.teamName;
+    cin >> team.teamName; // Get team name from user
 
-    leaderboard.push_back({ team.teamName });
-    cout << team.teamName << " has been added!";
-    Sleep(1500);
-    system("cls");
-};
+    for (const auto& existingTeam : leaderboard)
+    {
+        if (existingTeam.teamName == team.teamName)
+        {
+            teamExists = true;
+            break;
+        }
+    }
+    if (teamExists) {
+        cout << "This team already exists\n";
+    }
+    else 
+    {
+        leaderboard.push_back({ team.teamName }); // Add the new team to the leaderboard
+        cout << team.teamName << " has been added!"; // Notify user that the team has been added
+    }
+
+    Sleep(1500); // Pause for 1.5 seconds
+    system("cls"); // Clear the screen
+}
 
 
 /// <summary>
-/// Removes a team from the leaderboard vector by iterating through all the elements in the vector then erasing the one that the user picks.
+/// Function to remove a team from the leaderboard
 /// </summary>
 void removeTeam()
 {
     cout << "Remove a team: ";
-    cin >> team.teamName;
+    cin >> team.teamName; // Get team name to be removed from user
 
-    if (leaderboard.empty())
+    bool teamFound = false;
+
+    if (leaderboard.empty()) 
     {
-        cout << "\nThis team does not exit!\n";
+        cout << "\nThis team does not exist!\n"; // If leaderboard is empty notify user
         Sleep(1500);
         system("cls");
         return;
     }
-
-    // Iterates through the leaderboard vector and continues until the iterator is not equal to leaderboard.end() 
-    for (auto rTeam = leaderboard.begin(); rTeam != leaderboard.end();)
+    for (auto& remove : leaderboard) 
     {
-        if (rTeam->teamName == team.teamName)
+        if (remove.teamName == team.teamName) 
         {
-            rTeam = leaderboard.erase(rTeam); // Get the valid next iterator
+			teamFound = true; // Team found
+		}
+	}
+
+    // Iterate through leaderboard and remove the team if found
+    for (auto rTeam = leaderboard.begin(); rTeam != leaderboard.end();) 
+    {
+        if (rTeam->teamName == team.teamName) 
+        {
+            rTeam = leaderboard.erase(rTeam); // Erase team from the leaderboard vector
         }
-        else
+        else 
         {
-            ++rTeam; // Only increment if no deletion occurred   
+            ++rTeam; // Move to the next team
         }
     }
-    cout << team.teamName << " has been removed!";
+    if (!teamFound) 
+    {
+        cout << "No team was found\n";
+    }
+    else if(teamFound)
+    {
+        cout << team.teamName << " has been removed!"; // Notify user that the team has been removed
+    }
+    
     Sleep(1500);
     system("cls");
-    displayLeaderboard();
-    // This means it goes thorugh all elements in the vector then checks the user input and if it matches with the iterated values it will erase it from the vector
-};
+    displayLeaderboard(); // Show the updated leaderboard
+}
 
 
 /// <summary>
-/// Adds a value to the goals for element to the leaderboard based on the user input
+/// Function to update the Goals For stat for a team
 /// </summary>
 void goalsFor()
 {
-    cout << "How many times did this team score: ";
-    cin >> team.goalsFor;
 
     bool teamFound = false;
+    cout << "How many times did this team score: ";
+    cin >> team.goalsFor; // Get the number of goals scored by the team
 
-    for (auto& goalfor : leaderboard)
+    while(cin.fail() || team.goalsFor < 0)
     {
-        if (goalfor.teamName == team.teamName)
+        cin.clear(); // Clear error state
+        cin.ignore(10000, '\n'); // Ignore the rest of the invalid input
+        cout << "Incorrect data entered try again: ";
+        cin >> team.goalsFor;
+    }
+
+
+
+    // Find the team in the leaderboard and update goalsFor
+    for (auto& goalfor : leaderboard) 
+    {
+        if (goalfor.teamName == team.teamName) 
         {
-            goalfor.goalsFor += team.goalsFor;
+            goalfor.goalsFor += team.goalsFor; // Add to the teams goalsFor
             teamFound = true;
             return;
         }
-    };
-    if (!teamFound)
+    }
+
+    // If no team found notify the user
+    if (!teamFound) 
     {
         cout << "No team was found\n";
     }
-};
+}
 
 
 /// <summary>
-/// Adds a value to the goals against element to the leaderboard based on the user input
+/// Function to update the Goals Against stat for a team
 /// </summary>
 void goalsAgainst()
-{
-    cout << "How many times did this team concede: ";
-    cin >> team.goalsAgainst;
-
+{ 
     bool teamFound = false;
+    cout << "How many times did this team concede: ";
+    cin >> team.goalsAgainst; // Get the number of goals conceded by the team
 
-    for (auto& goalAgainst : leaderboard)
+    while (cin.fail() || team.goalsAgainst < 0)
     {
-        if (goalAgainst.teamName == team.teamName)
+        cin.clear(); // Clear error state
+        cin.ignore(10000, '\n'); // Ignore the rest of the invalid input
+        cout << "Incorrect data entered try again: ";
+        cin >> team.goalsAgainst;
+    }
+
+    // Find the team in the leaderboard and update goalsAgainst
+    for (auto& goalAgainst : leaderboard) 
+    {
+        if (goalAgainst.teamName == team.teamName) 
         {
-            goalAgainst.goalsAgainst += team.goalsAgainst;
+            goalAgainst.goalsAgainst += team.goalsAgainst; // Add to the teams goalsAgainst
             teamFound = true;
             return;
         }
-    };
-    if (!teamFound)
-    {
+    }
+
+    // If no team found notify the user
+    if (!teamFound) {
         cout << "No team was found\n";
     }
-};
+}
 
 
 /// <summary>
-/// Automatically adds a value to the goal difference based on the goals for and goals against input
+/// Function to calculate and update the goal difference for a team
 /// </summary>
 void goalDifference()
 {
-    for (auto& goalsDifference : leaderboard)
+    // Calculate the goal difference for each team and update it in the leaderboard
+    for (auto& goalsDifference : leaderboard) 
     {
-        if (goalsDifference.teamName == team.teamName) {
-            goalsDifference.goalsDifference = goalsDifference.goalsFor - goalsDifference.goalsAgainst;
+        if (goalsDifference.teamName == team.teamName) 
+        {
+            goalsDifference.goalsDifference = goalsDifference.goalsFor - goalsDifference.goalsAgainst; // Goal difference calculation
             return;
         }
-    };
-};
+    }
+}
 
 
 /// <summary>
-/// Will sort the leaderboard based on what the user filters
+/// Function to sort the leaderboard based on user input
 /// </summary>
 void sortLeaderboard()
 {
     string sorting;
 
     cout << "What data set would you like to sort the leaderboard in? (points,wins,losses,GD): ";
-    cin >> sorting;
+    cin >> sorting; // Get sorting criteria from user
 
-
-
-    if (sorting == "points")
+    // Sort based on selected criteria
+    if (sorting == "points") 
     {
-        sort(leaderboard.begin(), leaderboard.end(), [](const Teams& a, const Teams& b)
+        sort(leaderboard.begin(), leaderboard.end(), [](const Teams& a, const Teams& b) 
             {
-                return a.points > b.points;
+            return a.points > b.points; // Sort by points
             });
     }
-
-
-    if (sorting == "wins")
+    else if (sorting == "wins") 
     {
-        sort(leaderboard.begin(), leaderboard.end(), [](const Teams& a, const Teams& b)
+        sort(leaderboard.begin(), leaderboard.end(), [](const Teams& a, const Teams& b) 
             {
-                return a.wins > b.wins;
+            return a.wins > b.wins; // Sort by wins
             });
     }
-
-    if (sorting == "losses")
+    else if (sorting == "losses") 
     {
-        sort(leaderboard.begin(), leaderboard.end(), [](const Teams& a, const Teams& b)
+        sort(leaderboard.begin(), leaderboard.end(), [](const Teams& a, const Teams& b) 
             {
-                return a.losses > b.losses;
+            return a.losses > b.losses; // Sort by losses
             });
     }
-
-    if (sorting == "GD")
+    else if (sorting == "GD") 
     {
-        sort(leaderboard.begin(), leaderboard.end(), [](const Teams& a, const Teams& b)
+        sort(leaderboard.begin(), leaderboard.end(), [](const Teams& a, const Teams& b) 
             {
-                return a.goalsDifference > b.goalsDifference;
+            return a.goalsDifference > b.goalsDifference; // Sort by goal difference
             });
     }
-
-
-    else if (sorting != "points" && sorting != "wins" && sorting != "losses" && sorting != "GD")
+    else 
     {
-        cout << "Incorrect data entered try again";
+        cout << "Incorrect data entered try again"; // Invalid input
         Sleep(2000);
         return;
-
     }
 }
 
 
 /// <summary>
-/// automaticly updates results based on the football points system
+/// Function to update stats for a particular team (win/lose)
 /// </summary>
 void updateStats()
 {
     cout << "Enter the team name you would like to update: ";
-    cin >> team.teamName;
+    cin >> team.teamName; // Get team name from user
     string win;
 
     bool teamFound = false;
 
-    for (auto& update : leaderboard)
+    // Loop through the leaderboard to find the team
+    for (auto& update : leaderboard) 
     {
-        if (update.teamName == team.teamName)
+        if (update.teamName == team.teamName) 
         {
-            teamFound = true; 
+            teamFound = true; // Team found
 
             cout << "Did the team win or lose? (win/lose): ";
-            cin >> win;
+            cin >> win; // Get win/lose input from user
 
-            if (win == "win")
+            // Update stats based on win or lose result
+            if (win == "win") 
             {
                 update.wins++;
                 update.points += 3;
@@ -383,7 +423,7 @@ void updateStats()
                 goalsAgainst();
                 goalDifference();
             }
-            else if (win == "lose")
+            else if (win == "lose") 
             {
                 update.losses++;
                 update.matchPlayed++;
@@ -392,35 +432,41 @@ void updateStats()
                 goalsAgainst();
                 goalDifference();
             }
-            else
+            else 
             {
                 cout << "Incorrect data entered, try again.\n";
                 Sleep(2000);
                 return;
             }
+
+            // Ensure the last 5 results string doesn't exceed 5 characters
+            if (update.lastFive.size() > 5) 
+            {
+                update.lastFive.erase(0, 1); // Remove the oldest match result
+            }
         }
     }
 
-    if (!teamFound)
+    // If the team is not found notify the user
+    if (!teamFound) 
     {
         cout << "No team was found\n";
         Sleep(1000);
     }
-
 }
 
 
 /// <summary>
-/// generates a random score for the match
+/// Function to generate a random score for a match
 /// </summary>
 int randomScore()
 {
-    return rand() % 5;
+    return rand() % 5; // Generate a random score between 0 and 4
 }
 
 
 /// <summary>
-/// simulates a match between two teams and adds result to the leaderboard
+/// Function to simulate a match between two teams
 /// </summary>
 void simulateMatch()
 {
@@ -432,35 +478,42 @@ void simulateMatch()
     team1Score = firstHalfTimeScore1 + secondHalfTimeScore1;
     team2Score = firstHalfTimeScore2 + secondHalfTimeScore2;
 
-
+    // Get the names of the teams playing the match
     cout << "Enter the first team: ";
     cin >> team1;
     cout << "Enter the second team: ";
     cin >> team2;
 
+    // Ensure that the two teams are not the same
+    if (team1 == team2) {
+        cout << "Teams cannot play against themselves!";
+        return;
+    }
 
-    for (auto& teams : leaderboard) {
-        if (teams.teamName == team1) {
-            foundTeam1 = true;
-
-        }
-        if (teams.teamName == team2) {
-            foundTeam2 = true;
-        }
-        if (team1 == team2)
+    // Check if the teams exist in the leaderboard
+    for (auto& teams : leaderboard) 
+    {
+        if (teams.teamName == team1) 
         {
-            cout << "Teams cannot play against themselves!";
-            return;
+            foundTeam1 = true;
+        }
+        if (teams.teamName == team2) 
+        {
+            foundTeam2 = true;
         }
     }
 
-    if (foundTeam1 && foundTeam2) {
+    // If both teams exist, simulate the match and update stats
+    if (foundTeam1 && foundTeam2) 
+    {
         cout << "Simulating " << team1 << " vs " << team2;
 
         cout << "\nFirst half time score: " << team1 << " " << firstHalfTimeScore1 << " - " << firstHalfTimeScore2 << " " << team2;
-        Sleep(2000);
+        Sleep(2000); // Wait for 2 seconds to simulate half-time
+
         cout << "\nFulltime score: " << team1 << " " << team1Score << " - " << team2Score << " " << team2;
 
+        // Update team stats based on the match result
         for (auto& teams : leaderboard)
         {
             if (teams.teamName == team1)
@@ -473,17 +526,23 @@ void simulateMatch()
                 {
                     teams.wins++;
                     teams.points += 3;
-                    teams.lastFive += "W";
+                    teams.lastFive += "W"; // Win
                 }
                 else if (team1Score < team2Score)
                 {
                     teams.losses++;
-                    teams.lastFive += "L";
+                    teams.lastFive += "L"; // Loss
+                }
+                else
+                {
+                    teams.points++;
+                    teams.lastFive += "D"; // Draw
                 }
             }
+
             if (teams.lastFive.size() > 5)
             {
-                teams.lastFive.erase(0, 1);
+                teams.lastFive.erase(0, 1); // Ensure the last five results string doesn't exceed 5 characters
             }
 
             if (teams.teamName == team2)
@@ -496,33 +555,28 @@ void simulateMatch()
                 {
                     teams.wins++;
                     teams.points += 3;
-                    teams.lastFive += "W";
+                    teams.lastFive += "W"; // Win
                 }
                 else if (team1Score > team2Score)
                 {
                     teams.losses++;
-                    teams.lastFive += "L";
+                    teams.lastFive += "L"; // Loss
                 }
-            }
-
-            if (team1Score == team2Score)
-            {
-                teams.points++;
-                teams.lastFive += "D";
+                else
+                {
+                    teams.points++;
+                    teams.lastFive += "D"; // Draw
+                }
             }
 
             if (teams.lastFive.size() > 5)
             {
-                teams.lastFive.erase(0, 1);
+                teams.lastFive.erase(0, 1); // Ensure the last five results string doesn't exceed 5 characters
             }
         }
     }
-
-    else {
+    else 
+    {
         cout << "One or both teams not found!";
     }
 }
-//extended functionality could be:
-//last 5 matches - Done
-//highlight top 3 teams - DONE
-//highlight bottom 3 teams - DONE
